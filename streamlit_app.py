@@ -1,14 +1,24 @@
+import sys
+from pathlib import Path
+
+# Add the current directory to Python path to ensure imports work correctly
+sys.path.insert(0, str(Path(__file__).parent))
+
 import streamlit as st
 import pandas as pd
 import numpy as np
-from pathlib import Path
 import io
 import tempfile
-from utils.phd_parser import parse_phd, calculate_g_diagram_value, validate_phd_data
-from utils.visualizations import (
-    plot_spectrum_plotly, plot_histogram_2d, plot_energy_calibration,
-    plot_g_diagram, create_summary_report
-)
+
+try:
+    from utils.phd_parser import parse_phd, calculate_g_diagram_value, validate_phd_data
+    from utils.visualizations import (
+        plot_spectrum_plotly, plot_histogram_2d, plot_energy_calibration,
+        plot_g_diagram, create_summary_report
+    )
+except ImportError as e:
+    st.error(f"Failed to import modules: {e}")
+    st.stop()
 
 # Page configuration
 st.set_page_config(
